@@ -23,15 +23,18 @@ public struct AdaptiveOptions : Sendable {
     var adaptiveDetentLimit: CGFloat
     var dismissEnabled: Bool
     var minimumFittingSize : CGSize
+    var backgroundInteraction: PresentationBackgroundInteraction
     
     public init(
         adaptiveDetentLimit: CGFloat = 450,
         dismissEnabled: Bool = true,
-        minimumFittingSize: CGSize = CGSize(width: 320, height: 240)
+        minimumFittingSize: CGSize = CGSize(width: 320, height: 240),
+        backgroundInteraction: PresentationBackgroundInteraction = .disabled
     ) {
         self.adaptiveDetentLimit = adaptiveDetentLimit
         self.dismissEnabled = dismissEnabled
         self.minimumFittingSize = minimumFittingSize
+        self.backgroundInteraction = backgroundInteraction
     }
     
     public static let `default` = AdaptiveOptions()
@@ -141,6 +144,7 @@ struct AdaptiveModifier<CardContent: View, PinnedContent: View>: ViewModifier {
     
     private var dismissEnabled: Bool
     private let heightLimit: CGFloat?
+    private var backgroundInteraction: PresentationBackgroundInteraction
     private var cardContent: (Binding<Bool>, Binding<PresentationDetent>) -> CardContent
     private var bottomPinnedContent: (Binding<Bool>, Binding<PresentationDetent>) -> PinnedContent?
     
@@ -174,6 +178,7 @@ struct AdaptiveModifier<CardContent: View, PinnedContent: View>: ViewModifier {
         self.dismissEnabled = options.dismissEnabled
         self.heightLimit = options.adaptiveDetentLimit
         self.minimumFittingSize = options.minimumFittingSize
+        self.backgroundInteraction = options.backgroundInteraction
         self.cardContent = cardContent
         self.bottomPinnedContent = bottomPinnedContent
         self.fullHeightDidChange = fullHeightDidChange
@@ -194,8 +199,14 @@ struct AdaptiveModifier<CardContent: View, PinnedContent: View>: ViewModifier {
                     sheetBody
                         .frame(minWidth: minimumFittingSize.width, minHeight: minimumFittingSize.height)
                         .presentationSizing(.fitted.sticky(horizontal: true, vertical: false))
+//                        .presentationBackgroundInteraction(backgroundInteraction)
                 } else {
                     sheetBody
+//                        .presentationBackgroundInteraction(backgroundInteraction)
+//                        .presentationBackground {
+//                            Color.clear
+//                                .shadow(color: .clear, radius: 0, x: 0, y: 0)
+//                        }
                 }
             }
     }

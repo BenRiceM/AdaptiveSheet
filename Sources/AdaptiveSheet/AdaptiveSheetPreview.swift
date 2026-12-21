@@ -51,7 +51,7 @@ public struct AdaptiveSheetPreview: View {
         .adaptiveAlert(isPresented: $isShowingSimpleAlert) { isPresented, detent in
             DemoAlertView()
         }
-        .adaptiveSheet(isPresented: $isShowingList, options: AdaptiveOptions(adaptiveDetentLimit: 300)) { _, _ in
+        .adaptiveSheet(isPresented: $isShowingList, options: AdaptiveOptions(adaptiveDetentLimit: 300, backgroundInteraction: .enabled)) { _, _ in
             DemoListView()
         } bottomPinnedContent: { isPresented, _ in
             SheetButton(title: "Close") {
@@ -87,38 +87,40 @@ public struct AdaptiveSheetPreview: View {
         @Binding var isShowingDemoNavList : Bool
         
         var body: some View {
-            VStack(spacing: 24) {
-                DemoButton(
-                    isPresented: $isShowingSimpleAlert,
-                    title: "Show Alert",
-                    tint: .red
-                )
-                
-                DemoButton(
-                    isPresented: $isShowingList,
-                    title: "Show List",
-                    tint: .green
-                )
-                
-                DemoButton(
-                    isPresented: $isShowingExpandingList,
-                    title: "Show Expanding List",
-                    tint: .blue
-                )
-                
-                DemoButton(
-                    isPresented: $isShowingDemoNavView,
-                    title: "Show Nav View",
-                    tint: .indigo
-                )
-                
-                DemoButton(
-                    isPresented: $isShowingDemoNavList,
-                    title: "Show Nav List",
-                    tint: .purple
-                )
+            ScrollView {
+                VStack(spacing: 24) {
+                    DemoButton(
+                        isPresented: $isShowingSimpleAlert,
+                        title: "Show Alert",
+                        tint: .red
+                    )
+                    
+                    DemoButton(
+                        isPresented: $isShowingList,
+                        title: "Show List",
+                        tint: .green
+                    )
+                    
+                    DemoButton(
+                        isPresented: $isShowingExpandingList,
+                        title: "Show Expanding List",
+                        tint: .blue
+                    )
+                    
+                    DemoButton(
+                        isPresented: $isShowingDemoNavView,
+                        title: "Show Nav View",
+                        tint: .indigo
+                    )
+                    
+                    DemoButton(
+                        isPresented: $isShowingDemoNavList,
+                        title: "Show Nav List",
+                        tint: .purple
+                    )
+                }
+                .padding(.horizontal, 48)
             }
-            .padding(.horizontal, 48)
         }
     }
     
